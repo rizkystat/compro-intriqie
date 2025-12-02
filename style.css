@@ -1,4 +1,4 @@
-/* RESET */
+/* RESET & GLOBAL */
 * { 
     margin: 0; 
     padding: 0; 
@@ -8,11 +8,20 @@
 body { 
     font-family: 'Georgia', 'Times New Roman', serif; 
     background: #fff; 
+    color: #333;
+    overflow-x: hidden;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
 /* SIDEBAR - DESKTOP ONLY */
@@ -27,10 +36,11 @@ a {
     text-align: center;
     padding-top: 20px; 
     z-index: 100;
+    overflow-y: auto;
 }
 
 .sidebar .logo { 
-    width: 70px; /* DIPERBESAR dari 55px */
+    width: 70px;
     height: 70px;
     margin-bottom: 25px;
     object-fit: contain;
@@ -46,12 +56,35 @@ a {
     cursor: pointer;
     color: #333; 
     transition: all 0.3s ease;
+    position: relative;
 }
 
 .sidebar ul li:hover { 
     color: #000;
     font-weight: bold; 
     background: rgba(0,0,0,0.03);
+}
+
+.sidebar ul li.active {
+    font-weight: bold;
+    color: #8b7355;
+}
+
+.sidebar ul li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 0;
+    background: #8b7355;
+    transition: height 0.3s ease;
+}
+
+.sidebar ul li:hover::after,
+.sidebar ul li.active::after {
+    height: 60%;
 }
 
 /* MOBILE NAVBAR */
@@ -74,7 +107,7 @@ a {
 }
 
 .mobile-logo {
-    width: 50px; /* DIPERBESAR dari 40px */
+    width: 50px;
     height: 50px;
     object-fit: contain;
 }
@@ -87,10 +120,16 @@ a {
     color: #333;
     padding: 5px;
     transition: transform 0.3s ease;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
 }
 
 .mobile-menu-btn:hover {
-    transform: scale(1.1);
+    background: #f5f5f5;
 }
 
 .mobile-menu {
@@ -101,15 +140,19 @@ a {
     left: 0;
     width: 100%;
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-    padding: 20px 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
 }
 
 .mobile-menu.active {
     display: block;
+    max-height: 500px;
 }
 
 .mobile-menu ul {
     list-style: none;
+    padding: 10px 0;
 }
 
 .mobile-menu ul li {
@@ -123,7 +166,7 @@ a {
 
 .mobile-menu ul li:hover {
     background: #f5f5f5;
-    color: #000;
+    color: #8b7355;
     padding-left: 25px;
 }
 
@@ -131,12 +174,16 @@ a {
     border-bottom: none;
 }
 
-/* HERO SECTION - LOGO DIPERBESAR */
+/* HERO SECTION */
 .hero {
     margin-left: 120px;
-    height: 600px;
+    min-height: 600px;
+    height: 100vh;
+    max-height: 900px;
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
 }
 
 .hero-bg {
@@ -155,7 +202,7 @@ a {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%);
     z-index: 2;
 }
 
@@ -166,10 +213,11 @@ a {
     transform: translateX(-50%);
     z-index: 3;
     text-align: center;
+    width: 100%;
 }
 
 .hero-top-logo h1 {
-    font-size: 48px; /* DIPERBESAR dari 36px */
+    font-size: 48px;
     font-weight: bold;
     color: white;
     letter-spacing: 4px;
@@ -178,21 +226,21 @@ a {
 }
 
 .hero-top-logo h2 {
-    font-size: 20px; /* DIPERBESAR dari 16px */
+    font-size: 20px;
     font-weight: normal;
     color: white;
     letter-spacing: 12px;
     text-transform: uppercase;
     text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-    padding-left: 12px; /* Kompensasi letter-spacing */
+    padding-left: 12px;
 }
 
 .hero-content {
     position: relative;
     z-index: 3;
     color: white;
-    padding: 200px 0 0 80px;
-    max-width: 500px;
+    padding-left: 80px;
+    max-width: 600px;
 }
 
 .hero-content h3 {
@@ -217,7 +265,7 @@ a {
     display: inline-block;
     padding: 14px 35px;
     background: white;
-    color: black;
+    color: #222;
     font-size: 13px;
     text-decoration: none;
     border-radius: 3px;
@@ -226,926 +274,18 @@ a {
     letter-spacing: 1.5px;
     transition: all 0.3s ease;
     box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border: 2px solid transparent;
 }
 
 .btn:hover {
-    background: #f0f0f0;
+    background: transparent;
+    color: white;
+    border-color: white;
     transform: translateY(-3px);
     box-shadow: 0 7px 20px rgba(0,0,0,0.4);
 }
 
-/* PRACTICES SECTION - CARD DIPERBAIKI */
-.practices {
-    margin-left: 120px;
-    padding: 80px 40px;
-    text-align: center;
-    background: #fafafa;
-}
-
-.practices h2 {
-    font-size: 28px;
-    margin-bottom: 15px;
-    color: #222;
-    position: relative;
-    padding-bottom: 15px;
-}
-
-.practices h2::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background: #8b7355;
-}
-
-.practices p {
-    font-size: 15px;
-    color: #666;
-    margin-bottom: 50px;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.6;
-}
-
-.cards {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.card {
-    width: 250px;
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    position: relative;
-    border: 1px solid #eee;
-}
-
-.card:hover {
-    transform: translateY(-10px) scale(1.02);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-}
-
-.card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(90deg, #8b7355, #d4b996);
-    z-index: 1;
-}
-
-.card-img-container {
-    width: 100%;
-    height: 160px;
-    overflow: hidden;
-    position: relative;
-}
-
-.card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.card:hover img {
-    transform: scale(1.1);
-}
-
-.card-content {
-    padding: 20px 15px;
-    background: #fff;
-    position: relative;
-}
-
-.card-content::before {
-    content: '';
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 20px;
-    height: 20px;
-    background: #fff;
-    transform: rotate(45deg);
-}
-
-.card-content span {
-    display: block;
-    color: #333;
-    font-size: 15px;
-    line-height: 1.4;
-    letter-spacing: 0.5px;
-}
-
-.card-content .sub-text {
-    font-size: 11px;
-    color: #8b7355;
-    font-weight: normal;
-    margin-top: 5px;
-    letter-spacing: 1px;
-}
-
-/* LOGO SECTION - LOGO DEER DIPERBESAR */
-.logo-section {
-    margin-left: 120px;
-    padding: 100px 60px; /* DIPERBESAR padding */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #f9f9f9;
-    min-height: 500px;
-}
-
-.left {
-    width: 45%;
-}
-
-.left h3 {
-    font-size: 32px; /* DIPERBESAR */
-    margin-bottom: 20px;
-    color: #222;
-    line-height: 1.3;
-}
-
-.left p {
-    font-size: 16px; /* DIPERBESAR */
-    max-width: 450px;
-    color: #666;
-    line-height: 1.8;
-}
-
-.right {
-    width: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.right .deer-logo {
-    width: 350px; /* DIPERBESAR BESAR dari 220px */
-    height: auto;
-    max-width: 100%;
-    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
-    transition: transform 0.5s ease;
-}
-
-.right .deer-logo:hover {
-    transform: scale(1.05);
-}
-
-/* ATTORNEYS SECTION - DIPERBAIKI */
-.attorneys {
-    margin-left: 120px;
-    padding: 80px 40px;
-    text-align: center;
-    background: #fff;
-}
-
-.attorneys h2 {
-    font-size: 28px;
-    margin-bottom: 15px;
-    color: #222;
-    position: relative;
-    padding-bottom: 15px;
-}
-
-.attorneys h2::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background: #8b7355;
-}
-
-.attorney-cards {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 35px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.attorney {
-    width: 280px;
-    background: #fff;
-    border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-    padding-bottom: 25px;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    position: relative;
-    overflow: hidden;
-    border: 1px solid #f0f0f0;
-}
-
-.attorney::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 6px;
-    background: linear-gradient(90deg, #8b7355, #d4b996);
-}
-
-.attorney:hover {
-    transform: translateY(-12px) scale(1.03);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.18);
-}
-
-.attorney-img-container {
-    width: 100%;
-    height: 220px;
-    overflow: hidden;
-    position: relative;
-}
-
-.attorney img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.attorney:hover img {
-    transform: scale(1.08);
-}
-
-.attorney-info {
-    padding: 20px 15px 15px;
-    text-align: center;
-}
-
-.attorney h4 {
-    font-size: 18px;
-    font-weight: bold;
-    color: #222;
-    margin-bottom: 8px;
-    letter-spacing: 0.5px;
-}
-
-.attorney p {
-    font-size: 14px;
-    color: #8b7355;
-    font-weight: 600;
-    letter-spacing: 1px;
-    position: relative;
-    display: inline-block;
-    padding-bottom: 5px;
-}
-
-.attorney p::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 30px;
-    height: 2px;
-    background: #d4b996;
-}
-
-.attorney-social {
-    margin-top: 15px;
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: all 0.3s ease;
-}
-
-.attorney:hover .attorney-social {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.attorney-social a {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #f5f5f5;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #666;
-    font-size: 14px;
-    transition: all 0.3s ease;
-    text-decoration: none;
-}
-
-.attorney-social a:hover {
-    background: #8b7355;
-    color: white;
-    transform: translateY(-2px);
-}
-
-/* FOOTER */
-.footer {
-    margin-left: 120px;
-    padding: 25px;
-    background: #222;
-    text-align: center;
-    font-size: 13px;
-    color: #ddd;
-}
-
-.footer p {
-    letter-spacing: 1px;
-}
-
-/* ANIMATIONS */
-.hero-top-logo, .hero-content, .cards .card, .attorney {
-    opacity: 0;
-    animation: fadeUp 1s ease forwards;
-}
-
-.hero-top-logo { 
-    animation-delay: 0.1s; 
-}
-
-.hero-content { 
-    animation-delay: 0.4s; 
-}
-
-.cards .card:nth-child(1) { 
-    animation-delay: 0.3s; 
-}
-
-.cards .card:nth-child(2) { 
-    animation-delay: 0.45s; 
-}
-
-.cards .card:nth-child(3) { 
-    animation-delay: 0.6s; 
-}
-
-.cards .card:nth-child(4) { 
-    animation-delay: 0.75s; 
-}
-
-.attorney:nth-child(1) { 
-    animation-delay: 0.3s; 
-}
-
-.attorney:nth-child(2) { 
-    animation-delay: 0.5s; 
-}
-
-.attorney:nth-child(3) { 
-    animation-delay: 0.7s; 
-}
-
-@keyframes fadeUp {
-    from { 
-        opacity: 0; 
-        transform: translateY(30px); 
-    }
-    to { 
-        opacity: 1; 
-        transform: translateY(0); 
-    }
-}
-
-/* RESPONSIVE DESIGN */
-@media (max-width: 1200px) {
-    .card {
-        width: 220px;
-    }
-    
-    .attorney {
-        width: 250px;
-    }
-    
-    .right .deer-logo {
-        width: 300px;
-    }
-}
-
-@media (max-width: 992px) {
-    .hero {
-        height: 500px;
-    }
-    
-    .hero-content {
-        padding: 150px 0 0 40px;
-    }
-    
-    .hero-content h3 {
-        font-size: 32px;
-    }
-    
-    .hero-top-logo h1 {
-        font-size: 42px;
-        letter-spacing: 3px;
-    }
-    
-    .hero-top-logo h2 {
-        font-size: 18px;
-        letter-spacing: 10px;
-    }
-    
-    .cards {
-        gap: 25px;
-    }
-    
-    .card {
-        width: calc(33.333% - 25px);
-        min-width: 200px;
-    }
-    
-    .attorney-cards {
-        gap: 30px;
-    }
-    
-    .attorney {
-        width: calc(33.333% - 30px);
-        min-width: 200px;
-    }
-    
-    .logo-section {
-        padding: 80px 40px;
-    }
-    
-    .right .deer-logo {
-        width: 280px;
-    }
-}
-
-/* MOBILE VIEW */
-@media (max-width: 768px) {
-    .sidebar {
-        display: none;
-    }
-    
-    .mobile-navbar {
-        display: block;
-    }
-    
-    .hero {
-        margin-left: 0;
-        height: 450px;
-        margin-top: 70px;
-    }
-    
-    .practices,
-    .logo-section,
-    .attorneys,
-    .footer {
-        margin-left: 0;
-        padding: 60px 20px;
-    }
-    
-    .hero-content {
-        padding: 80px 20px 0;
-        text-align: center;
-        max-width: 100%;
-    }
-    
-    .hero-content h3 {
-        font-size: 28px;
-    }
-    
-    .hero-content p {
-        margin-left: auto;
-        margin-right: auto;
-    }
-    
-    .hero-top-logo {
-        top: 20px;
-    }
-    
-    .hero-top-logo h1 {
-        font-size: 36px;
-        letter-spacing: 2px;
-    }
-    
-    .hero-top-logo h2 {
-        font-size: 16px;
-        letter-spacing: 8px;
-        padding-left: 8px;
-    }
-    
-    .cards {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-    
-    .card {
-        width: calc(50% - 15px);
-        max-width: 200px;
-    }
-    
-    .logo-section {
-        flex-direction: column;
-        text-align: center;
-        gap: 40px;
-    }
-    
-    .left {
-        width: 100%;
-    }
-    
-    .left h3 {
-        font-size: 28px;
-    }
-    
-    .left p {
-        margin: 0 auto;
-        font-size: 15px;
-    }
-    
-    .right {
-        width: 100%;
-    }
-    
-    .right .deer-logo {
-        width: 250px;
-    }
-    
-    .attorney-cards {
-        flex-wrap: wrap;
-    }
-    
-    .attorney {
-        width: calc(50% - 15px);
-        max-width: 200px;
-        margin-bottom: 20px;
-    }
-    
-    .sidebar .logo {
-        width: 60px;
-        height: 60px;
-    }
-}
-
-@media (max-width: 480px) {
-    .hero {
-        height: 400px;
-        margin-top: 60px;
-    }
-    
-    .hero-content {
-        padding: 60px 15px 0;
-    }
-    
-    .hero-content h3 {
-        font-size: 24px;
-    }
-    
-    .hero-content p {
-        font-size: 14px;
-    }
-    
-    .hero-top-logo h1 {
-        font-size: 28px;
-        letter-spacing: 1px;
-    }
-    
-    .hero-top-logo h2 {
-        font-size: 13px;
-        letter-spacing: 6px;
-        padding-left: 6px;
-    }
-    
-    .btn {
-        padding: 12px 25px;
-        font-size: 12px;
-    }
-    
-    .card,
-    .attorney {
-        width: 100%;
-        max-width: 250px;
-    }
-    
-    .right .deer-logo {
-        width: 200px;
-    }
-    
-    .left h3 {
-        font-size: 24px;
-    }
-    
-    .left p {
-        font-size: 14px;
-    }
-    
-    .mobile-menu-btn {
-        font-size: 20px;
-    }
-    
-    .mobile-logo {
-        width: 40px;
-        height: 40px;
-    }
-}
-
-/* Efek hover untuk card link */
-.card-link {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    position: relative;
-}
-
-.card-link:hover .card-content span {
-    color: #8b7355;
-}/* PRACTICES SECTION - TAMBAH TOOLTIP */
-.practices {
-    margin-left: 120px;
-    padding: 80px 40px;
-    text-align: center;
-    background: #fafafa;
-}
-
-.practices h2 {
-    font-size: 28px;
-    margin-bottom: 15px;
-    color: #222;
-    position: relative;
-    padding-bottom: 15px;
-}
-
-.practices h2::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 3px;
-    background: #8b7355;
-}
-
-.practices p {
-    font-size: 15px;
-    color: #666;
-    margin-bottom: 50px;
-    max-width: 700px;
-    margin-left: auto;
-    margin-right: auto;
-    line-height: 1.6;
-}
-
-.cards {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.card {
-    width: 250px;
-    background: #fff;
-    border-radius: 12px;
-    overflow: hidden;
-    text-align: center;
-    font-size: 13px;
-    font-weight: bold;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-    position: relative;
-    border: 1px solid #eee;
-    cursor: pointer;
-}
-
-.card:hover {
-    transform: translateY(-10px) scale(1.02);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
-}
-
-.card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(90deg, #8b7355, #d4b996);
-    z-index: 1;
-}
-
-.card-img-container {
-    width: 100%;
-    height: 160px;
-    overflow: hidden;
-    position: relative;
-}
-
-.card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s ease;
-}
-
-.card:hover img {
-    transform: scale(1.1);
-}
-
-.card-content {
-    padding: 20px 15px;
-    background: #fff;
-    position: relative;
-}
-
-.card-content::before {
-    content: '';
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 20px;
-    height: 20px;
-    background: #fff;
-    transform: rotate(45deg);
-}
-
-.card-content span {
-    display: block;
-    color: #333;
-    font-size: 15px;
-    line-height: 1.4;
-    letter-spacing: 0.5px;
-}
-
-.card-content .sub-text {
-    font-size: 11px;
-    color: #8b7355;
-    font-weight: normal;
-    margin-top: 5px;
-    letter-spacing: 1px;
-}
-
-/* TOOLTIP / DESKRIPSI CARD */
-.card-tooltip {
-    position: absolute;
-    bottom: -80px;
-    left: 50%;
-    transform: translateX(-50%) translateY(10px);
-    width: 90%;
-    background: white;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    z-index: 100;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    text-align: left;
-    border-left: 4px solid #8b7355;
-}
-
-.card-tooltip::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 16px;
-    height: 16px;
-    background: white;
-    transform: rotate(45deg);
-    box-shadow: -3px -3px 5px rgba(0,0,0,0.05);
-}
-
-.card:hover .card-tooltip {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-}
-
-.tooltip-title {
-    font-size: 13px;
-    font-weight: bold;
-    color: #222;
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.tooltip-title i {
-    color: #8b7355;
-    font-size: 14px;
-}
-
-.tooltip-text {
-    font-size: 12px;
-    color: #666;
-    line-height: 1.5;
-    margin: 0;
-}
-
-/* ALTERNATIF: TOOLTIP SEDERHANA */
-.card-simple-tooltip {
-    position: absolute;
-    bottom: -40px;
-    left: 0;
-    width: 100%;
-    background: #8b7355;
-    color: white;
-    padding: 8px 10px;
-    border-radius: 4px;
-    font-size: 11px;
-    text-align: center;
-    opacity: 0;
-    transform: translateY(10px);
-    transition: all 0.3s ease;
-    z-index: 10;
-}
-
-.card-simple-tooltip::before {
-    content: '';
-    position: absolute;
-    top: -6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-bottom: 6px solid #8b7355;
-}
-
-.card:hover .card-simple-tooltip {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* VERSI 3: INFO BOX YANG SELALU TAMPIL */
-.card-info-box {
-    padding: 12px 15px;
-    background: #f9f9f9;
-    border-top: 1px solid #eee;
-    margin-top: 10px;
-    border-radius: 0 0 12px 12px;
-}
-
-.card-info-title {
-    font-size: 12px;
-    color: #8b7355;
-    font-weight: 600;
-    margin-bottom: 5px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.card-info-text {
-    font-size: 11px;
-    color: #666;
-    line-height: 1.4;
-    margin: 0;
-}
-
-/* RESPONSIVE UNTUK TOOLTIP */
-@media (max-width: 992px) {
-    .card-tooltip {
-        width: 110%;
-        bottom: -90px;
-        padding: 12px;
-    }
-}
-
-@media (max-width: 768px) {
-    .card-tooltip {
-        display: none; /* Sembunyikan tooltip di mobile */
-    }
-    
-    .card-simple-tooltip {
-        display: none;
-    }
-    
-    /* Di mobile, tampilkan info box */
-    .card-info-box {
-        display: block;
-    }
-}/* Versi sederhana untuk justice-right */
-/* JUSTICE SECTION - BARU */
+/* JUSTICE SECTION */
 .justice-section {
     margin-left: 120px;
     padding: 100px 60px;
@@ -1279,22 +419,391 @@ a {
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(139, 115, 85, 0.4);
     background: linear-gradient(90deg, #d4b996, #f8f6f3);
+    color: #222;
 }
 
-/* Pattern overlay */
-.justice-section::before {
+/* PRACTICES SECTION */
+.practices {
+    margin-left: 120px;
+    padding: 80px 40px;
+    text-align: center;
+    background: #fafafa;
+}
+
+.practices h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #222;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.practices h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #8b7355;
+}
+
+.practices p {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 50px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    position: relative;
+    border: 1px solid #eee;
+    cursor: pointer;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card::before {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 100%;
-    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%238b7355' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    height: 5px;
+    background: linear-gradient(90deg, #8b7355, #d4b996);
     z-index: 1;
 }
 
-/* Responsive untuk justice section */
+.card-img-container {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 20px 15px;
+    background: #fff;
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-content span {
+    display: block;
+    color: #333;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.card-content .sub-text {
+    font-size: 11px;
+    color: #8b7355;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.card-tooltip {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    width: 90%;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    text-align: left;
+    border-left: 4px solid #8b7355;
+}
+
+.card-tooltip::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background: white;
+    transform: rotate(45deg);
+    box-shadow: -3px -3px 5px rgba(0,0,0,0.05);
+}
+
+.card:hover .card-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.tooltip-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tooltip-title i {
+    color: #8b7355;
+    font-size: 14px;
+}
+
+.tooltip-text {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* LOGO SECTION */
+.logo-section {
+    margin-left: 120px;
+    padding: 100px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    background: #f9f9f9;
+}
+
+.left h3 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #222;
+    line-height: 1.3;
+}
+
+.left p {
+    font-size: 16px;
+    max-width: 450px;
+    color: #666;
+    line-height: 1.8;
+}
+
+.right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.deer-logo {
+    width: 350px;
+    height: auto;
+    max-width: 100%;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+    transition: transform 0.5s ease;
+}
+
+.deer-logo:hover {
+    transform: scale(1.05);
+}
+
+/* ATTORNEYS SECTION */
+.attorneys {
+    margin-left: 120px;
+    padding: 80px 40px;
+    text-align: center;
+    background: #fff;
+}
+
+.attorneys h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #222;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.attorneys h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #8b7355;
+}
+
+.attorney-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 35px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.attorney {
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    padding-bottom: 25px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+}
+
+.attorney::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, #8b7355, #d4b996);
+}
+
+.attorney:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+}
+
+.attorney img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+}
+
+.attorney:hover img {
+    transform: scale(1.08);
+}
+
+.attorney h4 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #222;
+    margin: 20px 0 8px;
+    letter-spacing: 0.5px;
+}
+
+.attorney p {
+    font-size: 14px;
+    color: #8b7355;
+    font-weight: 600;
+    letter-spacing: 1px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.attorney p::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 2px;
+    background: #d4b996;
+}
+
+/* FOOTER */
+.footer {
+    margin-left: 120px;
+    padding: 25px;
+    background: #222;
+    text-align: center;
+    font-size: 13px;
+    color: #ddd;
+}
+
+.footer p {
+    letter-spacing: 1px;
+}
+
+/* ANIMATIONS */
+.hero-top-logo, .hero-content, .card, .attorney {
+    opacity: 0;
+    animation: fadeUp 1s ease forwards;
+}
+
+.hero-top-logo { 
+    animation-delay: 0.1s; 
+}
+
+.hero-content { 
+    animation-delay: 0.4s; 
+}
+
+@keyframes fadeUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* ================== RESPONSIVE DESIGN ================== */
+
+/* TABLET LANDSCAPE */
 @media (max-width: 1200px) {
+    .hero {
+        margin-left: 120px;
+    }
+    
+    .justice-section,
+    .practices,
+    .logo-section,
+    .attorneys,
+    .footer {
+        margin-left: 120px;
+    }
+    
     .justice-container {
         gap: 40px;
     }
@@ -1302,16 +811,71 @@ a {
     .justice-left h2 {
         font-size: 36px;
     }
+    
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .attorney-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .deer-logo {
+        width: 300px;
+    }
 }
 
+/* TABLET PORTRAIT */
 @media (max-width: 992px) {
-    .justice-section {
+    .sidebar {
+        display: none;
+    }
+    
+    .mobile-navbar {
+        display: block;
+    }
+    
+    .hero {
+        margin-left: 0;
+        margin-top: 70px;
+        height: 80vh;
+        min-height: 500px;
+    }
+    
+    .justice-section,
+    .practices,
+    .logo-section,
+    .attorneys,
+    .footer {
+        margin-left: 0;
         padding: 80px 40px;
+    }
+    
+    .hero-content {
+        padding-left: 40px;
+        padding-right: 40px;
+        max-width: 500px;
+    }
+    
+    .hero-content h3 {
+        font-size: 32px;
+    }
+    
+    .hero-top-logo h1 {
+        font-size: 42px;
+        letter-spacing: 3px;
+    }
+    
+    .hero-top-logo h2 {
+        font-size: 18px;
+        letter-spacing: 10px;
+        padding-left: 10px;
     }
     
     .justice-container {
         flex-direction: column;
         text-align: center;
+        gap: 40px;
     }
     
     .justice-left h2::after {
@@ -1327,12 +891,80 @@ a {
     .justice-stats {
         max-width: 500px;
     }
+    
+    .logo-section {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+    
+    .left p {
+        margin: 0 auto;
+    }
+    
+    .deer-logo {
+        width: 280px;
+    }
+    
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    .attorney-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
 }
 
+/* MOBILE LARGE */
 @media (max-width: 768px) {
-    .justice-section {
-        margin-left: 0;
-        padding: 60px 20px;
+    .hero {
+        height: 70vh;
+        min-height: 450px;
+        margin-top: 60px;
+    }
+    
+    .hero-content {
+        padding-left: 30px;
+        padding-right: 30px;
+        text-align: center;
+    }
+    
+    .hero-content h3 {
+        font-size: 28px;
+    }
+    
+    .hero-content p {
+        margin: 0 auto;
+        font-size: 15px;
+    }
+    
+    .hero-top-logo {
+        top: 30px;
+    }
+    
+    .hero-top-logo h1 {
+        font-size: 36px;
+        letter-spacing: 2px;
+    }
+    
+    .hero-top-logo h2 {
+        font-size: 16px;
+        letter-spacing: 8px;
+        padding-left: 8px;
+    }
+    
+    .btn {
+        padding: 12px 30px;
+        font-size: 12px;
+    }
+    
+    .justice-section,
+    .practices,
+    .logo-section,
+    .attorneys {
+        padding: 60px 30px;
     }
     
     .justice-left h2 {
@@ -1355,9 +987,72 @@ a {
     .stat-number {
         font-size: 32px;
     }
+    
+    .practices h2,
+    .attorneys h2 {
+        font-size: 26px;
+    }
+    
+    .left h3 {
+        font-size: 28px;
+    }
+    
+    .left p {
+        font-size: 15px;
+    }
+    
+    .deer-logo {
+        width: 250px;
+    }
+    
+    .card-tooltip {
+        display: none; /* Sembunyikan tooltip di mobile */
+    }
+    
+    .mobile-menu-btn {
+        font-size: 20px;
+    }
 }
 
-@media (max-width: 480px) {
+/* MOBILE SMALL */
+@media (max-width: 576px) {
+    .hero {
+        height: 60vh;
+        min-height: 400px;
+        margin-top: 60px;
+    }
+    
+    .hero-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    
+    .hero-content h3 {
+        font-size: 24px;
+    }
+    
+    .hero-content p {
+        font-size: 14px;
+    }
+    
+    .hero-top-logo h1 {
+        font-size: 32px;
+        letter-spacing: 1px;
+    }
+    
+    .hero-top-logo h2 {
+        font-size: 14px;
+        letter-spacing: 6px;
+        padding-left: 6px;
+    }
+    
+    .justice-section,
+    .practices,
+    .logo-section,
+    .attorneys {
+        padding: 50px 20px;
+    }
+    
     .justice-left h2 {
         font-size: 28px;
     }
@@ -1375,8 +1070,175 @@ a {
         padding: 25px 20px;
     }
     
+    .stat-number {
+        font-size: 28px;
+    }
+    
+    .stat-label {
+        font-size: 12px;
+    }
+    
     .learn-more-btn {
         padding: 12px 30px;
         font-size: 13px;
+    }
+    
+    .practices h2,
+    .attorneys h2 {
+        font-size: 24px;
+    }
+    
+    .practices p {
+        font-size: 14px;
+        margin-bottom: 40px;
+    }
+    
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 300px;
+    }
+    
+    .logo-section {
+        gap: 30px;
+    }
+    
+    .left h3 {
+        font-size: 24px;
+    }
+    
+    .left p {
+        font-size: 14px;
+    }
+    
+    .deer-logo {
+        width: 200px;
+    }
+    
+    .attorney-cards {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        max-width: 300px;
+    }
+    
+    .footer {
+        padding: 20px;
+        font-size: 12px;
+    }
+    
+    .mobile-navbar {
+        padding: 12px 15px;
+    }
+    
+    .mobile-logo {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* VERY SMALL DEVICES */
+@media (max-width: 375px) {
+    .hero {
+        min-height: 350px;
+    }
+    
+    .hero-content h3 {
+        font-size: 22px;
+    }
+    
+    .hero-top-logo h1 {
+        font-size: 28px;
+    }
+    
+    .hero-top-logo h2 {
+        font-size: 12px;
+        letter-spacing: 4px;
+        padding-left: 4px;
+    }
+    
+    .btn {
+        padding: 10px 25px;
+        font-size: 11px;
+    }
+    
+    .justice-left h2 {
+        font-size: 26px;
+    }
+    
+    .stat-number {
+        font-size: 26px;
+    }
+    
+    .practices h2,
+    .attorneys h2 {
+        font-size: 22px;
+    }
+    
+    .left h3 {
+        font-size: 22px;
+    }
+    
+    .card-content span {
+        font-size: 14px;
+    }
+    
+    .attorney h4 {
+        font-size: 16px;
+    }
+    
+    .attorney p {
+        font-size: 13px;
+    }
+}
+
+/* LANDSCAPE MODE */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .hero-top-logo {
+        top: 20px;
+    }
+    
+    .hero-content {
+        padding-top: 120px;
+    }
+    
+    .mobile-menu {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+}
+
+/* PRINT STYLES */
+@media print {
+    .mobile-navbar,
+    .sidebar,
+    .btn,
+    .hero-bg,
+    .hero-overlay {
+        display: none;
+    }
+    
+    .hero,
+    .justice-section,
+    .practices,
+    .logo-section,
+    .attorneys,
+    .footer {
+        margin-left: 0;
+        padding: 20px;
+        background: white !important;
+        color: black !important;
+    }
+    
+    .hero-content,
+    .justice-left h2,
+    .justice-description,
+    .left h3,
+    .left p {
+        color: black !important;
     }
 }
