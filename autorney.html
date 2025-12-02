@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Attorneys - intrriqie Law</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2d2d2e;
+            --secondary-color: #2c2c2b;
+            --accent-color: #e63946;
+            --light-color: #f8f9fa;
+            --dark-color: #333;
+            --gray-color: #6c757d;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a.active {
+            color: var(--secondary-color);
+        }
+
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .attorneys-hero {
+            background: linear-gradient(rgba(69, 69, 70, 0.9), rgba(5, 7, 10, 0.8)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 60px;
+        }
+
+        .attorneys-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .attorneys-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .attorneys-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Team Introduction */
+        .team-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .team-intro h2 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .team-intro p {
+            font-size: 1.1rem;
+            color: var(--gray-color);
+            line-height: 1.7;
+        }
+
+        /* Attorneys Grid */
+        .attorneys-container {
+            margin-bottom: 80px;
+        }
+
+        .attorneys-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .attorney-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .attorney-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .attorney-img {
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .attorney-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .attorney-card:hover .attorney-img img {
+            transform: scale(1.05);
+        }
+
+        .attorney-info {
+            padding: 30px;
+        }
+
+        .attorney-name {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .attorney-title {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .attorney-bio {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .attorney-expertise {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .expertise-tag {
+            background-color: rgba(26, 54, 93, 0.08);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .attorney-contact {
+            display: flex;
+            align-items: center;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+            margin-top: 15px;
+        }
+
+        .attorney-contact i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* Team Stats */
+        .team-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 30px 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Team Philosophy */
+        .team-philosophy {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 10px;
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-philosophy::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), #e6c878);
+        }
+
+        .philosophy-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .team-philosophy h2 {
+            color: #f9f9f9;
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .team-philosophy p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .attorneys-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .team-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: var(--shadow);
+                padding: 20px;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .attorneys-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .team-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-philosophy {
+                padding: 40px 20px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .attorneys-hero {
+                padding: 70px 20px;
+            }
+            
+            .attorneys-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .attorney-img {
+                height: 250px;
+            }
+            
+            .team-intro h2 {
+                font-size: 1.8rem;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">Intriqie Law</a>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="area.html">Area Of Practices</a></li>
+            <li><a href="autorney.html">Attorneys</a></li>
+            <li><a href="about.html">News & Publication</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="attorneys-hero">
+        <div class="container attorneys-hero-content">
+            <h1>OUR ATTORNEYS</h1>
+            <p>Meet our dedicated team of legal professionals who combine expertise with a client-centered approach to deliver exceptional results.</p>
+        </div>
+    </section>
+
+    <!-- Team Introduction -->
+    <section class="team-intro">
+        <div class="container">
+            <h2>Our Core Legal Team</h2>
+            <p>At Intriqie Law, our small but highly experienced team provides focused legal expertise across all practice areas. Each attorney brings specialized knowledge while working collaboratively to ensure comprehensive solutions for our clients.</p>
+        </div>
+    </section>
+
+    <!-- Attorneys Grid -->
+    <div class="container attorneys-container">
+        <div class="attorneys-grid">
+            <!-- Attorney 1 - Founder/Senior Partner -->
+            <div class="attorney-card">
+                <div class="attorney-img">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Robert Braun">
+                </div>
+                <div class="attorney-info">
+                    <h3 class="attorney-name">Robert Braun</h3>
+                    <div class="attorney-title">Founder & Senior Partner</div>
+                    <div class="attorney-expertise">
+                        <span class="expertise-tag">Litigation</span>
+                        <span class="expertise-tag">Corporate Law</span>
+                        <span class="expertise-tag">Dispute Resolution</span>
+                        <span class="expertise-tag">Bankruptcy</span>
+                    </div>
+                    <p class="attorney-bio">With over 25 years of legal experience, Robert founded BRAUNS Lawfirm with a vision to create a firm that combines legal excellence with practical business solutions. He has successfully represented clients in complex litigation, corporate restructuring, and high-stakes negotiations. Robert's extensive network and deep understanding of both Indonesian and international legal systems make him a trusted advisor to businesses across industries.</p>
+                    <p class="attorney-bio">He has handled landmark cases in commercial litigation and has been instrumental in developing the firm's business-focused approach to legal services.</p>
+                    <div class="attorney-contact">
+                        <i class="fas fa-envelope"></i> robert@braunslawfirm.com
+                    </div>
+                    <div class="attorney-contact">
+                        <i class="fas fa-phone"></i> +62 21 1234 5678 ext. 101
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attorney 2 - Corporate & IP Specialist -->
+            <div class="attorney-card">
+                <div class="attorney-img">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sarah Chen">
+                </div>
+                <div class="attorney-info">
+                    <h3 class="attorney-name">Sarah Chen</h3>
+                    <div class="attorney-title">Partner - Corporate & Intellectual Property</div>
+                    <div class="attorney-expertise">
+                        <span class="expertise-tag">Corporate Law</span>
+                        <span class="expertise-tag">Intellectual Property</span>
+                        <span class="expertise-tag">Commercial Transactions</span>
+                        <span class="expertise-tag">Mergers & Acquisitions</span>
+                    </div>
+                    <p class="attorney-bio">Sarah brings 15 years of specialized experience in corporate law and intellectual property protection. She has advised numerous multinational corporations on establishing operations in Indonesia, navigating regulatory requirements, and protecting their intellectual assets. Sarah's dual expertise allows her to provide comprehensive solutions that align legal protection with business growth objectives.</p>
+                    <p class="attorney-bio">She is particularly recognized for her work in technology and creative industries, where she has developed innovative strategies for IP protection and commercialization in the digital age.</p>
+                    <div class="attorney-contact">
+                        <i class="fas fa-envelope"></i> sarah@braunslawfirm.com
+                    </div>
+                    <div class="attorney-contact">
+                        <i class="fas fa-phone"></i> +62 21 1234 5678 ext. 102
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attorney 3 - Litigation & Bankruptcy Specialist -->
+            <div class="attorney-card">
+                <div class="attorney-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Michael Rodriguez">
+                </div>
+                <div class="attorney-info">
+                    <h3 class="attorney-name">Michael Rodriguez</h3>
+                    <div class="attorney-title">Partner - Litigation & Bankruptcy</div>
+                    <div class="attorney-expertise">
+                        <span class="expertise-tag">Litigation</span>
+                        <span class="expertise-tag">Bankruptcy</span>
+                        <span class="expertise-tag">Debt Restructuring</span>
+                        <span class="expertise-tag">Employment Law</span>
+                    </div>
+                    <p class="attorney-bio">Michael specializes in litigation and bankruptcy proceedings with 12 years of experience navigating complex legal disputes and financial restructuring. He has successfully represented clients in high-profile commercial litigation cases and has guided numerous companies through challenging bankruptcy proceedings, preserving business value and operations.</p>
+                    <p class="attorney-bio">His strategic approach to dispute resolution emphasizes early case assessment and creative settlement strategies, often resolving matters favorably without protracted litigation. Michael also handles employment disputes and regulatory compliance matters.</p>
+                    <div class="attorney-contact">
+                        <i class="fas fa-envelope"></i> michael@braunslawfirm.com
+                    </div>
+                    <div class="attorney-contact">
+                        <i class="fas fa-phone"></i> +62 21 1234 5678 ext. 103
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Statistics -->
+        <div class="team-stats">
+            <div class="stat-item">
+                <div class="stat-number">65+</div>
+                <div class="stat-label">Years Combined Experience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Cases Handled</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Client Satisfaction</div>
+            </div>
+        </div>
+
+        <!-- Team Philosophy -->
+        <div class="team-philosophy">
+            <div class="philosophy-content">
+                <h2>Our Collaborative Approach</h2>
+                <p>Despite our small size, our team offers comprehensive legal coverage through a collaborative model. Each attorney maintains primary expertise in specific practice areas while regularly consulting with colleagues to ensure our clients receive well-rounded advice that considers all legal dimensions of their situation.</p>
+                <p>This collaborative approach allows us to provide the depth of expertise found in larger firms while maintaining the personal attention, responsiveness, and cost-effectiveness of a boutique practice. Every client benefits from the combined knowledge and experience of our entire team.</p>
+                <p>We believe that effective legal representation requires understanding not just the law, but also our clients' business objectives, industry context, and long-term goals. This holistic approach has made us trusted advisors to businesses of all sizes across Indonesia.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BRAUNS Lawfirm</h3>
+                    <p>Our experienced team provides comprehensive legal services with a business-focused approach, combining deep legal expertise with practical solutions.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Meet Our Attorneys</h3>
+                    <ul>
+                        <li><a href="#robert"> - Founder</a></li>
+                        <li><a href="#sarah">- Corporate & IP</a></li>
+                        <li><a href="#michael">- Litigation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Our Team</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</li>
+                        <li><i class="fas fa-phone"></i> +62 21 1234 5678</li>
+                        <li><i class="fas fa-envelope"></i> office@intriqielaw.id</li>
+                        <li><i class="fas fa-clock"></i> Consultation by appointment</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; Lawfirm 2025. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav').classList.remove('active');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if(targetId === '#' || targetId.includes('.html')) return;
+                
+                e.preventDefault();
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight current page in navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop();
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                const linkPage = link.getAttribute('href');
+                if (linkPage === currentPage || (currentPage === '' && linkPage === 'index.html')) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
